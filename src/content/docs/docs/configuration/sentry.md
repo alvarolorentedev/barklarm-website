@@ -1,16 +1,12 @@
 ---
-title: "Sentry"
-description: "Connect a Sentry project to Barklarm and monitor its status from the system tray."
+title: Sentry
+description: "Connect a Sentry project to Barklarm for desktop status monitoring."
 sidebar:
   order: 4
 ---
 
-To get started, add a new observer in the [configuration window](/docs/application/configuration-window) and select the integration.
+Open **Observers → New observer** and select **Sentry**. This integration provides traditional status monitoring; detailed diagnostic evidence is not currently available.
 
-The Sentry configuration requires:
-- **Organization (Mandatory)**: sentry organization handle.
-- **Project (Mandatory)**: name of the project that the issues belongs to.
-- **Authorization token (Mandatory)**: this is user access token to access the project.
-- **Alias (Optional)**: A friendly name to display in the tray list.
+Enter the Sentry organization, project and an authorization token that can read the project. Add an optional alias to identify the observer in the Radiator.
 
-There is also a **delete button** to remove this configuration from the list.
+If Barklarm reports the source as unavailable, check the organization and project names and confirm the token still has access.

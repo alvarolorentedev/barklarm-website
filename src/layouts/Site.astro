@@ -6,7 +6,7 @@ import Brand from '../components/Brand.astro';
 import Glyph from '../components/Glyph.astro';
 import ThemePicker from '../components/ThemePicker.astro';
 import ThemeProvider from '../components/ThemeProvider.astro';
-import { canonicalPath, nav, repositoryUrl, socialImage, socialImageAlt } from '../lib/site';
+import { canonicalPath, nav, releaseUrl, repositoryUrl, socialImage, socialImageAlt } from '../lib/site';
 
 interface Props {
   title: string;
@@ -58,7 +58,8 @@ const isCurrent = (href: string) => path === href || (href === '/blog' && path.s
         <div class="header-actions">
           <nav class="desktop-nav" aria-label="Main navigation">
             {nav.map(({ label, href }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
-            <a class="button github-button" href={repositoryUrl}>GitHub <Glyph name="external" /></a>
+            <a href={repositoryUrl}>GitHub <Glyph name="external" /></a>
+            <a class="button github-button" href={releaseUrl}>Download</a>
           </nav>
           <ThemePicker />
           <details class="mobile-nav">
@@ -66,6 +67,7 @@ const isCurrent = (href: string) => path === href || (href === '/blog' && path.s
             <nav aria-label="Main navigation">
               {nav.map(({ label, href }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
               <a href={repositoryUrl}>GitHub <Glyph name="external" /></a>
+              <a class="mobile-download" href={releaseUrl}>Download Barklarm</a>
             </nav>
           </details>
         </div>
@@ -81,6 +83,7 @@ const isCurrent = (href: string) => path === href || (href === '/blog' && path.s
           <a href="/docs/intro">Docs</a>
           <a href="/blog">Blog</a>
           <a href={repositoryUrl}>GitHub</a>
+          <a href="/#ecosystem">Ecosystem</a>
           <a href="/privacy-policy">Privacy</a>
           <a href="/terms-and-conditions">Terms</a>
         </nav>

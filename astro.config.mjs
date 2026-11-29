@@ -43,6 +43,13 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Diagnostics and AI',
+          items: [
+            { slug: 'docs/diagnostics' },
+            { slug: 'docs/intelligence' },
+          ],
+        },
+        {
           label: 'Configuration',
           items: [
             { slug: 'docs/configuration' },
@@ -61,6 +68,7 @@ export default defineConfig({
             },
           ],
         },
+        { slug: 'docs/troubleshooting' },
       ],
     }),
   ],

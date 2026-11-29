@@ -1,17 +1,18 @@
 ---
-title: "Azure DevOps"
-description: "Set up an Azure DevOps observer in Barklarm to track your build pipeline from the system tray."
+title: Azure DevOps
+description: "Connect an Azure DevOps pipeline to Barklarm for desktop status monitoring."
 sidebar:
   order: 6
 ---
 
-To get started, add a new observer in the [configuration window](/docs/application/configuration-window) and select the integration.
+Open **Observers → New observer** and select **Azure DevOps**. This integration provides traditional status monitoring; detailed diagnostic evidence is not currently available.
 
-The Azure DevOps configuration requires:
-- **Organization Url (Mandatory)**: url to the organization in azure devops or your TFS server.
-- **Project (Mandatory)**: name of the project in azure devops.
-- **Pipeline ID (Mandatory)**: number that represents the pipeline to track.
-- **Authorization token (Mandatory)**: this is user access token to access the project.
-- **Alias (Optional)**: A friendly name to display in the tray list.
+Enter the values requested by Barklarm:
 
-There is also a **delete button** to remove this configuration from the list.
+- **Organization URL:** the Azure DevOps organization or TFS server URL.
+- **Project:** the project name.
+- **Pipeline ID:** the pipeline’s numeric ID.
+- **Authorization Token:** a token that can read the selected project and pipeline.
+- **Alias:** optional name shown in the Radiator.
+
+If Barklarm reports the source as unavailable, check the URL, project, pipeline ID and token access.

@@ -1,19 +1,40 @@
 ---
 title: Configuration
-description: Choose a CI or monitoring integration and configure your first Barklarm observer.
+description: "Connect CI, monitoring and alert sources to Barklarm, and see which integrations provide detailed diagnostic evidence."
 ---
 
-Open **Configure** from the Barklarm tray menu, then select **New observer**. Choose an integration and give it an alias so you can recognize it in your tray.
+Open the full app, choose **Observers**, and select **New observer**. Choose an integration, fill in the fields shown for that service, and add an alias that makes the observer easy to recognize in the Radiator.
 
-![Barklarm Observers showing an expanded CCTray configuration with sample values](/img/product/observers-config.webp)
+All integrations listed here provide traditional operational status monitoring. **GitHub Actions is currently the only integration with detailed diagnostic evidence collection.** AI analysis is optional and requires evidence collection to be enabled separately.
 
-## Integration guides
+## Integrations with setup guides
 
-- [GitHub Actions](/docs/configuration/github-actions)
-- [Azure DevOps](/docs/configuration/azure-devops)
-- [Datadog Monitors](/docs/configuration/datadog-monitors)
-- [Sentry](/docs/configuration/sentry)
-- [New Relic](/docs/configuration/new-relic)
-- [CCTray](/docs/configuration/cctray)
+| Integration | Barklarm setup guide | Detailed diagnostics |
+| --- | --- | --- |
+| [GitHub Actions](/docs/configuration/github-actions) | Owner, repository, workflow and token | Yes, opt in |
+| [Azure DevOps](/docs/configuration/azure-devops) | Organization, project, pipeline and token | Status only |
+| [CCTray](/docs/configuration/cctray) | A compatible CCTray feed URL | Status only |
+| [Datadog](/docs/configuration/datadog-monitors) | Site, monitor and API credentials | Status only |
+| [Sentry](/docs/configuration/sentry) | Organization, project and token | Status only |
+| [New Relic](/docs/configuration/new-relic) | Site and API key | Status only |
 
-You can also choose Bitbucket Pipelines, Graylog, Opsgenie, or Grafana (Alpha) from the observer type list.
+## Other integrations
+
+These sources are also available in **Observers → New observer**. They currently provide traditional status monitoring; detailed evidence collection is not available for them.
+
+<span id="other-integrations"></span>
+
+| Integration | Fields shown in Barklarm | Diagnostics |
+| --- | --- | --- |
+| Bitbucket Pipelines | Workspace, repository, branch and authorization token | Status only |
+| Grafana (Alpha) | URL and authorization token | Status only |
+| Graylog | URL, stream ID, username and password | Status only |
+| Opsgenie | Host, identifier and API key | Status only |
+
+CCTray supports services that publish a compatible CCTray XML feed. Existing server-specific notes remain available under [CCTray](/docs/configuration/cctray), including [Jenkins](/docs/configuration/cctray/jenkins), [TeamCity](/docs/configuration/cctray/team-city), and [Buildkite](/docs/configuration/cctray/buildkite).
+
+## About observer credentials
+
+Barklarm stores observer configuration locally. Enter only the access needed for the specific source. Treat exported configuration as sensitive, and review the service’s permissions when you create or rotate a token.
+
+Diagnostic evidence is separately opt-in. See [Diagnostics and agent handoff](/docs/diagnostics) for its collection limits and [Intelligence setup](/docs/intelligence) for inference destinations.

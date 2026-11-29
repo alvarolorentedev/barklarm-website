@@ -1,17 +1,18 @@
 ---
-title: "CCTray"
-description: "Connect a CI server that publishes a CCTray XML feed and watch its projects in Barklarm."
+title: CCTray
+description: "Connect a CI server that publishes a CCTray XML feed to Barklarm for status monitoring."
 sidebar:
   order: 1
 ---
 
-Barklarm support any server that follows [CCtray V1 Specification](https://cctray.org/v1/)
+Barklarm can monitor CI servers that publish a [CCTray V1-compatible XML feed](https://cctray.org/v1/). CCTray provides traditional build status; detailed diagnostic evidence is not currently available.
 
-To get started, add a new observer in the [configuration window](/docs/application/configuration-window) and select the integration.
+Open **Observers → New observer** and select **CCTray**:
 
-The cctray configuration contains:
-- **URL (mandatory)**: url to the ccTray xml file. Currently it requires to be a file from a single project, collections are not yet supported.
-- **Project Name (optional)**: if multiple projects exist in the xml file this alows to select the one that wants to be targeted, in case its not defined the first one in the file will be displayed.
-- **Alias (optional)**: a frinedly name to recognize this inside barklarm.
+- **URL:** the address of the XML feed.
+- **Project:** optional exact name or pattern. Leave it empty to include every project in the feed. Use an asterisk to match any run of characters, such as <code>application / Test*</code>.
+- **Alias:** an optional name shown in the Radiator.
 
-There is also a **delete button** to remove this configuration from the list.
+When multiple projects match, Barklarm shows the worst operational status among them. If the observer is unavailable, confirm the feed is reachable and returns valid CCTray XML, then check that the project pattern matches at least one entry.
+
+See the notes for [Jenkins](/docs/configuration/cctray/jenkins), [TeamCity](/docs/configuration/cctray/team-city), [Buildkite](/docs/configuration/cctray/buildkite), and other [CCTray-compatible services](/docs/configuration/cctray).

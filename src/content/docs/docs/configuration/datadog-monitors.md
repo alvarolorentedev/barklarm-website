@@ -1,18 +1,17 @@
 ---
-title: "Datadog Monitors"
-description: "Connect a Datadog monitor to Barklarm so you can track its status from your desktop tray."
+title: Datadog Monitors
+description: "Connect a Datadog monitor to Barklarm for desktop status monitoring."
 sidebar:
   order: 3
 ---
 
-To get started, add a new observer in the [configuration window](/docs/application/configuration-window) and select the integration.
+Open **Observers → New observer** and select **Datadog Monitor**. This integration provides traditional status monitoring; detailed diagnostic evidence is not currently available.
 
-The Datadog configuration requires:
+Enter:
 
-* **Site (Mandatory)**: the Datadog site your project resides on.
-* **Monitor ID (Mandatory)**: number that identifies your monitor, can be found in the properties of your Monitor.
-* **API Key (Mandatory)**: [API Key](https://docs.datadoghq.com/account_management/api-app-keys/#api-keys) to access the Datadog system.
-* **APP Key (Mandatory)**: [APP Key](https://docs.datadoghq.com/account_management/api-app-keys/#application-keys) to access the Datadog system.
-* **Alias (Optional)**: A friendly name to display in the tray list.
+- **Site:** choose the Datadog site that hosts the account.
+- **Monitor ID:** the ID shown in the monitor details.
+- **API Key** and **Application Key:** credentials with access to the monitor. See Datadog’s guide to [API and application keys](https://docs.datadoghq.com/account_management/api-app-keys/).
+- **Alias:** an optional name shown in the Radiator.
 
-There is also a **delete button** to remove this configuration from the list.
+If the source is unavailable, confirm the selected site, monitor ID and key permissions.

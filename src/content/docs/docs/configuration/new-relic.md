@@ -1,16 +1,12 @@
 ---
-title: "New Relic"
-description: "Set up a New Relic observer in Barklarm using your account and alert configuration."
+title: New Relic
+description: "Connect a New Relic account to Barklarm for desktop status monitoring."
 sidebar:
   order: 5
 ---
 
-To get started, add a new observer in the [configuration window](/docs/application/configuration-window) and select the integration.
+Open **Observers → New observer** and select **New Relic**. This integration provides traditional status monitoring; detailed diagnostic evidence is not currently available.
 
-The New Relic configuration requires:
+Choose the account’s New Relic site and enter an API key that can read the alert data. Add an optional alias to recognize the observer in the Radiator. See New Relic’s guide to [API keys](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/).
 
-* **Site (Mandatory)**: the New Relic site your project resides on.
-* **API Key (Mandatory)**: [API Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/) to access the New Relic system.
-* **Alias (Optional)**: A friendly name to display in the tray list.
-
-There is also a **delete button** to remove this configuration from the list.
+If the source is unavailable, check the site region and confirm the key is active and has access to the account.
