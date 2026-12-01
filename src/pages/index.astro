@@ -1,12 +1,12 @@
 ---
 import Site from '../layouts/Site.astro';
 import Glyph from '../components/Glyph.astro';
-import { flowGraphUrl, integrations, releaseUrl, repositoryUrl } from '../lib/site';
+import { flowGraphUrl, integrations, iterchangeUrl, releaseNotesUrl, releaseUrl, releaseVersion, repositoryUrl } from '../lib/site';
 
-const title = 'The radiator for the AI age';
-const description = 'Barklarm is a free, open-source desktop radiator for builds and monitoring. See GitHub Actions failures, inspect diagnostic evidence, and get optional local AI analysis you can hand to your coding agent.';
-const detailedIntegrations = integrations.filter(({ diagnostics }) => diagnostics);
-const statusIntegrations = integrations.filter(({ diagnostics }) => !diagnostics);
+const title = 'Desktop Build Monitoring and Local AI Diagnostics';
+const description = 'Monitor GitHub Actions, CI pipelines and service alerts from your desktop. Inspect failure evidence, get optional local AI diagnosis and hand it to your coding agent.';
+const detailedIntegrations = integrations.filter(({ detailed }) => detailed);
+const otherIntegrations = integrations.filter(({ detailed }) => !detailed);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -15,13 +15,15 @@ const schema = {
   url: Astro.site?.href,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'macOS, Windows, Linux',
+  softwareVersion: releaseVersion,
+  license: `${repositoryUrl}/blob/v${releaseVersion}/LICENSE`,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
   downloadUrl: releaseUrl,
   sameAs: repositoryUrl,
   featureList: [
     'Desktop radiator for builds, monitors and alerts',
-    'Optional GitHub Actions diagnostic evidence',
+    'Opt-in diagnostic evidence for supported CI, application and infrastructure failures',
     'Optional local AI analysis with evidence citations',
     'Coding-agent investigation handoff',
   ],
@@ -32,19 +34,19 @@ const schema = {
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">Free · open source · local first</p>
-      <h1 id="hero-title">The radiator for the AI age.</h1>
+      <h1 id="hero-title">The information radiator for the AI age.</h1>
       <p class="hero-lede">Know what broke. Understand why. Know what to do next.</p>
-      <p class="hero-description">Barklarm watches your builds and monitoring signals from the desktop. For GitHub Actions failures, it can gather diagnostic evidence, explain what that evidence suggests, and prepare context for your coding agent.</p>
+      <p class="hero-description">See build failures, application errors and infrastructure alerts from your desktop. Open a supported failure to inspect the evidence, get a suggested next check and hand the context to the coding agent you already use.</p>
       <div class="actions">
-        <a class="button" href={releaseUrl}><Glyph name="download" /> Download Barklarm</a>
+        <a class="button" href={releaseUrl}><Glyph name="download" /> Download Barklarm 4.1</a>
         <a class="jump-link" href={repositoryUrl}>View on GitHub <Glyph name="external" /></a>
       </div>
-      <p class="free-note">No account required. AI diagnosis is optional; Barklarm does not apply code changes for you.</p>
+      <p class="free-note">For macOS, Windows and Linux. No account required. AI diagnosis is optional.</p>
     </div>
     <figure class="product">
       <div class="product-frame">
         <img
-          src="/img/product/radiator-overview.webp"
+          src="/img/product/radiator-light.webp"
           width="1720"
           height="1200"
           alt="Barklarm 4 Radiator showing healthy, failed, checking and unavailable sample observers"
@@ -58,18 +60,14 @@ const schema = {
   <section class="wrap band workflow" id="how-it-works" aria-labelledby="workflow-title">
     <span id="demo" class="legacy-anchor" aria-hidden="true"></span>
     <div class="section-heading">
-      <p class="eyebrow">One short loop</p>
-      <h2 id="workflow-title">From a failed build to a verified fix.</h2>
-      <p>Keep the evidence, the diagnosis and the coding work connected, while you stay in control.</p>
+      <h2 id="workflow-title">From alert to investigation.</h2>
     </div>
-    <ol class="workflow-steps">
-      <li><span class="step-number">01</span><h3>Connect your tools</h3><p>Add CI, monitor and alert observers you already use.</p></li>
-      <li><span class="step-number">02</span><h3>See what failed</h3><p>The tray and Radiator keep project status glanceable while you work.</p></li>
-      <li><span class="step-number">03</span><h3>Inspect the evidence</h3><p>For GitHub Actions, opt in to failed jobs, steps and bounded log excerpts.</p></li>
-      <li><span class="step-number">04</span><h3>Understand the signal</h3><p>Optional AI explains likely causes, cites evidence and suggests what to check.</p></li>
-      <li><span class="step-number">05</span><h3>Hand it to your agent</h3><p>Preview and copy an investigation prompt, then validate the change through your existing checks.</p></li>
+    <ol class="workflow-steps" role="list">
+      <li><h3>Monitor</h3><p>See what failed in the Radiator or tray and get a desktop notification when a source changes.</p></li>
+      <li><h3>Collect evidence</h3><p>Open the failed source to find available logs, exceptions or alert details in one place.</p></li>
+      <li><h3>Diagnose</h3><p>Enable optional AI to see a cited explanation and a practical next check when there is enough evidence.</p></li>
+      <li><h3>Hand off</h3><p>Preview and copy the investigation prompt, then paste it into your coding agent. Evidence-only handoff works with AI off.</p></li>
     </ol>
-    <p class="workflow-note">Barklarm prepares context; you and your coding agent decide what to change.</p>
   </section>
 
   <section class="story band" aria-labelledby="diagnosis-title">
@@ -77,13 +75,14 @@ const schema = {
       <div class="story-copy">
         <p class="eyebrow">Evidence before explanation</p>
         <h2 id="diagnosis-title">A diagnosis you can inspect.</h2>
-        <p>Start with the failed job and step. Follow citations back to collected evidence. Read the model’s explanation as a hypothesis to verify, not as a source of truth.</p>
+        <p>Open the evidence behind each finding. Compare a suggested cause against the source before deciding what to check next.</p>
         <ul class="plain-list">
           <li>See observed facts separately from AI interpretation.</li>
           <li>Open cited evidence and review collection limits.</li>
           <li>Preview the exact agent prompt before copying it.</li>
         </ul>
         <a class="jump-link" href="/docs/diagnostics">How diagnostics and handoff work <Glyph name="right-arrow" /></a>
+        <p><a href="/video/barklarm-4-landscape-1080p.mp4">Watch a 36-second GitHub Actions walkthrough</a> using synthetic demo data.</p>
       </div>
       <figure class="diagnosis-image">
         <img
@@ -101,14 +100,14 @@ const schema = {
   <section class="wrap band capabilities" aria-labelledby="capabilities-title">
     <div class="section-heading">
       <p class="eyebrow">The useful parts, together</p>
-      <h2 id="capabilities-title">A calmer view of development signals.</h2>
+      <h2 id="capabilities-title">What you can do from the Radiator.</h2>
     </div>
     <dl class="capability-list">
       <div><dt>Glanceable operational status</dt><dd>Healthy, failed, checking and unavailable observers stay distinct. AI never changes an observer’s status.</dd></div>
-      <div><dt>Detailed diagnostic evidence</dt><dd>Opt-in GitHub Actions collection shows failed jobs, steps and bounded log excerpts when available.</dd></div>
+      <div><dt>Detailed diagnostic evidence</dt><dd>Opt in to see source-specific evidence such as failed steps, log excerpts, stack frames and rule errors when available.</dd></div>
       <div><dt>Built-in local AI</dt><dd>Choose Barklarm’s managed llama.cpp runtime and download its verified model only when you want it.</dd></div>
       <div><dt>Evidence-grounded explanations</dt><dd>Analyses separate observed findings from likely causes, show citations and state when evidence is limited.</dd></div>
-      <div><dt>Actionable next steps</dt><dd>Recommendations point to checks you can make. Barklarm does not run a fix or edit your project.</dd></div>
+      <div><dt>Actionable next steps</dt><dd>Recommendations point to checks you can make before deciding how to investigate.</dd></div>
       <div><dt>Your inference provider</dt><dd>Use a compatible local or remote provider if it fits your setup; external destinations need your consent.</dd></div>
     </dl>
   </section>
@@ -117,22 +116,22 @@ const schema = {
     <div class="section-heading">
       <p class="eyebrow">Keep your existing stack</p>
       <h2 id="integrations-title">One radiator. Clear support boundaries.</h2>
-      <p>All listed integrations provide traditional status monitoring. Detailed diagnostic evidence is currently available for GitHub Actions only.</p>
+      <p>All ten integrations support desktop monitoring. Evidence depth depends on the source, permissions, supported versions and the data available for that failure.</p>
     </div>
     <div class="integration-columns">
       <div>
         <h3>Detailed diagnostics</h3>
         <ul class="integration-list">
-          {detailedIntegrations.map(({ name, href }) => (
-            <li><a href={href}><span>{name}</span><span class="support-badge">Evidence + optional AI</span></a></li>
+          {detailedIntegrations.map(({ name, href, depth }) => (
+            <li><a href={href}><span>{name}</span><span class="support-badge">{depth}</span></a></li>
           ))}
         </ul>
       </div>
       <div>
-        <h3>Status monitoring</h3>
+        <h3>Other evidence and monitoring</h3>
         <ul class="integration-list">
-          {statusIntegrations.map(({ name, href }) => (
-            <li><a href={href}><span>{name}</span><span class="support-badge">Status only</span></a></li>
+          {otherIntegrations.map(({ name, href, depth }) => (
+            <li><a href={href}><span>{name}</span><span class="support-badge">{depth}</span></a></li>
           ))}
         </ul>
       </div>
@@ -144,11 +143,11 @@ const schema = {
     <div class="wrap privacy-grid">
       <div>
         <p class="eyebrow">Your choice, at each step</p>
-        <h2 id="privacy-title">Local by default. External only when you choose it.</h2>
+        <h2 id="privacy-title">Run diagnosis on your computer.</h2>
       </div>
       <div class="privacy-copy">
-        <p>Monitoring works without AI. Diagnostic collection is off until you enable it. Built-in inference runs with a model on your computer; Barklarm downloads that model only after you request it.</p>
-        <p>A custom provider can be local or remote. Sending evidence to a non-local destination requires explicit approval, and any evidence sent is sent to the provider you selected. Barklarm redacts recognizable secret patterns, but that cannot guarantee every secret is removed.</p>
+        <p>Monitoring works without AI. Evidence collection and AI are separate opt-ins. Built-in inference uses a verified model download of about 1.1 GB. It runs locally on supported hardware with at least 8 GB RAM. We recommend 16 GB.</p>
+        <p>You can also configure a custom OpenAI-compatible provider. Private-network and remote endpoints require HTTPS and your approval before Barklarm sends evidence.</p>
         <a class="jump-link" href="/docs/intelligence">Read about model setup, providers and data handling <Glyph name="right-arrow" /></a>
       </div>
     </div>
@@ -157,11 +156,11 @@ const schema = {
   <section class="wrap band ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
     <p class="eyebrow">Independent tools for the development loop</p>
     <h2 id="ecosystem-title">Part of the Iterchange ecosystem.</h2>
-    <p class="ecosystem-intro">Barklarm keeps delivery signals visible. FlowGraph helps OpenCode teams make multi-agent workflows repeatable. Each tool works on its own; there is no required dependency or direct integration between them.</p>
+    <p class="ecosystem-intro">Barklarm is an open-source product in the Iterchange ecosystem. Each tool works independently.</p>
     <div class="ecosystem-links">
       <div><h3>Barklarm</h3><p>Monitor builds and services, then investigate supported failures.</p><a href={repositoryUrl}>Barklarm on GitHub <Glyph name="external" /></a></div>
       <div><h3>FlowGraph</h3><p>Compose and run structured multi-agent workflows in OpenCode.</p><a href={flowGraphUrl}>Explore the FlowGraph repository <Glyph name="external" /></a></div>
-      <div><h3>Iterchange</h3><p>The broader ecosystem these independent developer tools belong to.</p></div>
+      <div><h3>Iterchange</h3><p>Turn client feedback into reviewable changes.</p><a href={iterchangeUrl}>Explore Iterchange <Glyph name="external" /></a></div>
     </div>
   </section>
 
@@ -169,10 +168,11 @@ const schema = {
     <div class="wrap">
       <p class="eyebrow">Free · open source · MIT licensed</p>
       <h2 id="closing-title">Know what broke. Start with the evidence.</h2>
-      <p>Download Barklarm 4 and keep your delivery signals within reach.</p>
+      <p>Try Barklarm on your desktop and connect the tools you already use.</p>
       <div class="actions">
-        <a class="button" href={releaseUrl}><Glyph name="download" /> Download Barklarm</a>
+        <a class="button" href={releaseUrl}><Glyph name="download" /> Download Barklarm 4.1</a>
         <a class="jump-link" href="/docs/quick-start">Read the quick start <Glyph name="right-arrow" /></a>
+        <a class="jump-link" href={releaseNotesUrl}>What’s new in 4.1 <Glyph name="external" /></a>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@ const schema = {
 
 <style>
   .hero { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.25rem, 7vw, 6.5rem); }
-  .hero h1 { max-width: 10ch; }
+  .hero h1 { max-width: 16ch; text-wrap: balance; }
   .eyebrow { color: var(--purple-deep); font-size: .78rem; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
   .legacy-anchor { position: absolute; }
   .hero-lede { margin-top: 1.2rem; font-size: clamp(1.18rem, 2vw, 1.55rem); font-weight: 710; line-height: 1.35; }
@@ -195,12 +195,10 @@ const schema = {
   .section-heading { max-width: 790px; }
   .section-heading h2, .section-heading > p:last-child { margin-top: .65rem; }
   .section-heading > p:last-child { color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.23rem); }
-  .workflow-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.8rem, 1.7vw, 1.5rem); list-style: none; margin: 2rem 0 0; padding: 0; }
+  .workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.7vw, 1.5rem); list-style: none; margin: 2rem 0 0; padding: 0; }
   .workflow-steps li { border-top: 2px solid var(--purple); padding-top: .85rem; }
-  .step-number { color: var(--purple-deep); font-size: .76rem; font-weight: 800; letter-spacing: .1em; }
   .workflow-steps h3 { margin-top: .65rem; font-size: clamp(1.08rem, 1.4vw, 1.28rem); letter-spacing: -.025em; line-height: 1.2; }
   .workflow-steps p { margin-top: .45rem; color: var(--muted); font-size: .96rem; }
-  .workflow-note { margin-top: 1.4rem; color: var(--muted); font-weight: 650; }
   .story-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .story-copy h2 { margin-top: .7rem; }
   .story-copy > p:not(.eyebrow) { margin-top: 1rem; color: var(--muted); font-size: 1.08rem; }
@@ -212,10 +210,9 @@ const schema = {
   .capability-list > div { border-top: 1px solid var(--line); padding-block: 1.2rem; }
   .capability-list dt { font-size: 1.1rem; font-weight: 750; line-height: 1.25; }
   .capability-list dd { margin: .5rem 0 0; color: var(--muted); }
-  .integration-columns { display: grid; grid-template-columns: .75fr 1.25fr; gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2rem; }
+  .integration-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2rem; }
   .integration-columns h3 { font-size: 1.17rem; letter-spacing: -.02em; }
-  .integration-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; list-style: none; margin: .65rem 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .integration-columns > div:first-child .integration-list { grid-template-columns: 1fr; }
+  .integration-list { list-style: none; margin: .65rem 0 0; padding: 0; border-top: 1px solid var(--line); }
   .integration-list li { border-bottom: 1px solid var(--line); }
   .integration-list a { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 640; }
   .integration-list a:hover { color: var(--purple-deep); }
@@ -239,29 +236,25 @@ const schema = {
   .closing > .wrap > p:not(.eyebrow) { margin-top: .7rem; color: var(--muted); font-size: 1.12rem; }
   .closing .actions { justify-content: center; }
   @media (max-width: 980px) {
-    .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .integration-columns { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .integration-list { grid-template-columns: 1fr; }
     .support-badge { font-size: .72rem; }
   }
   @media (max-width: 680px) {
     .hero, .story-grid, .privacy-grid { grid-template-columns: 1fr; }
     .hero { gap: 1.7rem; padding-block: 2.2rem 2.4rem; }
-    .hero h1 { max-width: 12ch; font-size: clamp(2.45rem, 11vw, 3.4rem); }
+    .hero h1 { font-size: clamp(2.45rem, 11vw, 3.4rem); }
     .hero-lede { margin-top: .85rem; }
     .hero .actions { align-items: flex-start; flex-direction: column; }
     .free-note { max-width: 43ch; }
     .product-frame { padding: .45rem; }
     .workflow-steps { grid-template-columns: 1fr; gap: 1rem; }
-    .workflow-steps li { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .5rem; padding-top: .65rem; }
-    .workflow-steps .step-number { grid-row: span 2; padding-top: .2rem; }
     .workflow-steps h3 { margin-top: 0; }
-    .workflow-steps p { grid-column: 2; margin-top: .2rem; }
+    .workflow-steps p { margin-top: .2rem; }
     .story-grid { gap: 1.3rem; }
     .capability-list { grid-template-columns: 1fr; }
     .capability-list > div { padding-block: .9rem; }
     .integration-columns { grid-template-columns: 1fr; gap: 1.5rem; }
-    .integration-list { grid-template-columns: 1fr; }
     .privacy-grid { gap: 1.2rem; }
     .ecosystem-links { grid-template-columns: 1fr; gap: 1.2rem; }
     .ecosystem-links p { min-height: 0; }

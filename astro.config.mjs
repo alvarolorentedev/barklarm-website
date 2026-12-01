@@ -58,6 +58,10 @@ export default defineConfig({
             { slug: 'docs/configuration/sentry' },
             { slug: 'docs/configuration/new-relic' },
             { slug: 'docs/configuration/azure-devops' },
+            { slug: 'docs/configuration/bitbucket-pipelines' },
+            { slug: 'docs/configuration/graylog' },
+            { slug: 'docs/configuration/grafana' },
+            { slug: 'docs/configuration/opsgenie' },
             {
               label: 'CCTray',
               collapsed: true,

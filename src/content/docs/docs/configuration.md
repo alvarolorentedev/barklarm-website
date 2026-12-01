@@ -5,31 +5,26 @@ description: "Connect CI, monitoring and alert sources to Barklarm, and see whic
 
 Open the full app, choose **Observers**, and select **New observer**. Choose an integration, fill in the fields shown for that service, and add an alias that makes the observer easy to recognize in the Radiator.
 
-All integrations listed here provide traditional operational status monitoring. **GitHub Actions is currently the only integration with detailed diagnostic evidence collection.** AI analysis is optional and requires evidence collection to be enabled separately.
+Each listed source provides desktop status monitoring. Diagnostic depth depends on permissions, supported versions and the evidence available for that failure. Collection and AI are separate opt-ins.
 
 ## Integrations with setup guides
 
-| Integration | Barklarm setup guide | Detailed diagnostics |
-| --- | --- | --- |
-| [GitHub Actions](/docs/configuration/github-actions) | Owner, repository, workflow and token | Yes, opt in |
-| [Azure DevOps](/docs/configuration/azure-devops) | Organization, project, pipeline and token | Status only |
-| [CCTray](/docs/configuration/cctray) | A compatible CCTray feed URL | Status only |
-| [Datadog](/docs/configuration/datadog-monitors) | Site, monitor and API credentials | Status only |
-| [Sentry](/docs/configuration/sentry) | Organization, project and token | Status only |
-| [New Relic](/docs/configuration/new-relic) | Site and API key | Status only |
-
-## Other integrations
-
-These sources are also available in **Observers → New observer**. They currently provide traditional status monitoring; detailed evidence collection is not available for them.
-
 <span id="other-integrations"></span>
 
-| Integration | Fields shown in Barklarm | Diagnostics |
-| --- | --- | --- |
-| Bitbucket Pipelines | Workspace, repository, branch and authorization token | Status only |
-| Grafana (Alpha) | URL and authorization token | Status only |
-| Graylog | URL, stream ID, username and password | Status only |
-| Opsgenie | Host, identifier and API key | Status only |
+| Integration | Diagnostic evidence in 4.1 |
+| --- | --- |
+| [GitHub Actions](/docs/configuration/github-actions) | Detailed execution diagnostics |
+| [Azure DevOps](/docs/configuration/azure-devops) | Detailed build timeline and log evidence |
+| [Bitbucket Pipelines](/docs/configuration/bitbucket-pipelines) | Detailed pipeline diagnostics |
+| [CCTray](/docs/configuration/cctray) | Identity-only evidence and handoff |
+| [Sentry](/docs/configuration/sentry) | Detailed application exception diagnostics |
+| [Graylog](/docs/configuration/graylog) | Detailed Graylog 4.x legacy alerts with a valid stream ID |
+| [Datadog](/docs/configuration/datadog-monitors) | Operational diagnostics implemented, pending live qualification |
+| [Grafana (alpha)](/docs/configuration/grafana) | Runtime rule diagnostics implemented, pending live qualification |
+| [Opsgenie](/docs/configuration/opsgenie) | Limited alert evidence implemented, pending live qualification |
+| [New Relic](/docs/configuration/new-relic) | Monitoring only |
+
+See the [published diagnostic support matrix](https://github.com/alvarolorentedev/barklarm-app/blob/v4.1.0/docs/specs/diagnostic-adapters/support-matrix.md) for the recorded evidence and per-provider validation status.
 
 CCTray supports services that publish a compatible CCTray XML feed. Existing server-specific notes remain available under [CCTray](/docs/configuration/cctray), including [Jenkins](/docs/configuration/cctray/jenkins), [TeamCity](/docs/configuration/cctray/team-city), and [Buildkite](/docs/configuration/cctray/buildkite).
 

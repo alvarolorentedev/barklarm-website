@@ -1,13 +1,13 @@
 ---
 title: Quick Start
-description: "Install Barklarm 4, add your first observer, and follow a failure from the desktop Radiator."
+description: "Install Barklarm 4.1, add your first observer, and follow a failure from the desktop Radiator."
 ---
 
 <div class="legacy-anchors" aria-hidden="true"><span id="getting-started"></span><span id="install"></span><span id="using-package-manager"></span><span id="manual"></span></div>
 
 ## Install or upgrade Barklarm
 
-[Download the latest Barklarm release](https://github.com/alvarolorentedev/barklarm-app/releases/latest) and choose the installer for your operating system and processor.
+[Download Barklarm](https://github.com/alvarolorentedev/barklarm-app/releases/latest) and choose the installer for your operating system and processor.
 
 | Platform | Available installers |
 | --- | --- |
@@ -15,7 +15,7 @@ description: "Install Barklarm 4, add your first observer, and follow a failure 
 | **Windows** | x64 **.exe** installer or **.msi** |
 | **Linux** | x86_64 or ARM64 **.deb**, **.rpm**, or AppImage |
 
-To upgrade, install the latest release for the same platform. Before a major upgrade or moving to another computer, use **Settings → Backup → Export** to save your observer configuration. Keep that exported file private because it can contain connection details.
+To upgrade, install the latest release for the same platform. macOS packages are signed and notarized. Windows and Linux packages are unsigned. Before a major upgrade or moving to another computer, use **Settings → Backup → Export** to save your observer configuration. Keep that exported file private because it can contain connection details.
 
 ## Add your first observer
 
@@ -28,7 +28,7 @@ Other monitoring integrations are available too. See [Configuration](/docs/confi
 
 ## Enable diagnostic evidence
 
-Evidence collection is off by default. To enable it, open **Settings → Diagnostics** and turn on **Diagnostic evidence**. When a supported GitHub Actions workflow fails, Barklarm can collect bounded failed-job, step and log evidence.
+Evidence collection is off by default. To enable it, open **Settings → Diagnostics** and turn on **Diagnostic evidence**. When a supported source fails, open its row in the **Radiator**. Barklarm can show source-specific evidence such as failed steps, log excerpts, stack frames or alert details. Check [your integration](/docs/configuration) for its evidence depth and permissions.
 
 Review the evidence before sharing it. Barklarm redacts recognizable secret patterns, but this cannot guarantee every secret is removed. See [diagnostic evidence and handoff](/docs/diagnostics) for details.
 
@@ -40,9 +40,9 @@ You can also configure a compatible local or remote provider. A non-local destin
 
 ## Follow a failure
 
-Open a failed row in the Radiator or tray to inspect the failure details. Observed facts, diagnostic evidence, AI interpretation and recommendations are presented separately. Use the citations to return to the evidence.
+Open a failed row in the Radiator or tray to inspect the failure details. Observed facts, diagnostic evidence, AI interpretation and recommendations are presented separately. With AI enabled, Barklarm queues eligible evidence for analysis. Open the citations in the result to review the evidence behind the suggested next check.
 
-If you want help from a coding agent, preview and copy the investigation prompt, then paste it into the agent you choose. Barklarm does not transmit the prompt or apply a fix on your behalf. Recheck the same observer to see whether the issue is resolved.
+If you want help from a coding agent, preview and copy the investigation prompt, then paste it into the agent you choose. The prompt can use evidence alone with AI disabled. Recheck the same observer to see whether the issue is resolved.
 
 ## Learn more
 

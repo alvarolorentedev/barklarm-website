@@ -1,7 +1,7 @@
 ---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
 import Analytics from './Analytics.astro';
-import { canonicalPath, socialImage, socialImageAlt } from '../lib/site';
+import { canonicalPath, socialImage, socialImageAlt, socialImageHeight, socialImageWidth } from '../lib/site';
 
 const path = canonicalPath(Astro.url.pathname);
 const { title } = Astro.locals.starlightRoute.entry.data;
@@ -22,6 +22,8 @@ const schema = {
 <DefaultHead />
 <meta property="og:image" content={image} />
 <meta property="og:image:alt" content={socialImageAlt} />
+<meta property="og:image:width" content={String(socialImageWidth)} />
+<meta property="og:image:height" content={String(socialImageHeight)} />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="search" type="application/opensearchdescription+xml" title="Barklarm" href="/opensearch.xml" />
 <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

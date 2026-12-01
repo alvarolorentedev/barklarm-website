@@ -15,9 +15,9 @@ Check the source URL, account or project identifier, workflow or monitor ID, and
 
 ## There is no diagnostic evidence
 
-Diagnostic collection is disabled by default. Enable **Settings → Diagnostics → Diagnostic evidence**, then check a failed GitHub Actions workflow. GitHub Actions is currently the only integration with detailed evidence collection.
+Enable **Settings → Diagnostics → Diagnostic evidence**, then open a failed observer. Check the [integration matrix](/docs/configuration) for evidence depth, required permissions and supported versions. CCTray supplies identity for handoff. New Relic provides monitoring.
 
-Evidence may be partial or unavailable if the workflow is still running, the source has no readable job logs, the token lacks access, or GitHub limits the request. A failed operational status remains visible even when diagnostics cannot collect evidence.
+Evidence may be partial or unavailable if a source has no retained logs or events, the token lacks access or a request is rate limited. For Graylog, verify HTTPS for non-loopback hosts and a valid 24-character hexadecimal stream ID for legacy diagnostics. For Grafana, check runtime rules access. The provisioning fallback supplies monitoring only. Datadog, Grafana and Opsgenie diagnostics are pending live qualification. The failed operational status remains visible when collection is unavailable.
 
 ## There is no AI diagnosis
 
@@ -27,13 +27,13 @@ Check that diagnostic evidence is enabled, then check the selected intelligence 
 - For a custom provider, check the base URL, model identifier and optional API key. Use **Test connection**; it does not include evidence.
 - For a private-network or remote endpoint, approve the displayed destination. Non-loopback endpoints need HTTPS. Changing the destination can require a new approval.
 
-A provider may reject a request, lack the required compatibility, or return an analysis Barklarm cannot validate. Barklarm can also report insufficient evidence rather than guess.
+A provider can reject a request or return an analysis Barklarm cannot validate. Barklarm may also report insufficient evidence. Use **Collect again** when available if the failure has gained new evidence. If you have usable evidence, you can still [copy an evidence-only prompt](/docs/diagnostics#copy-context-to-a-coding-agent).
 
 ## The model download or runtime fails
 
 Check the hardware and download status shown in **Settings → Intelligence**. Make sure there is enough free disk space and that your platform and processor have a managed runtime available. Retry an interrupted download from the same settings page. If the model cannot be verified after repeated retries, do not use the file.
 
-The managed runtime currently supports macOS on Intel or Apple silicon, Windows x64, and Linux x86_64 or ARM64 when the required runtime artifact is available. Barklarm reports when managed inference is unavailable on the current computer.
+The managed runtime currently supports macOS on Intel or Apple silicon, Windows x64, and Linux x86_64 or ARM64 when the required runtime artifact is available. Barklarm reports when managed inference is unavailable on the current computer. Native managed-inference qualification is recorded on macOS arm64.
 
 ## Platform notes
 
